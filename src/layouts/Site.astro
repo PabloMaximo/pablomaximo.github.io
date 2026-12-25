@@ -1,0 +1,104 @@
+---
+import '../styles/site.css';
+import Arrow from '../components/Arrow.astro';
+import Mark from '../components/Mark.astro';
+import Star from '../components/Star.astro';
+import { email, github, description as defaultDescription } from '../profile';
+
+interface Props { title: string; description?: string; cover?: string; article?: boolean }
+const { title, description = defaultDescription, cover = '/art/ascent.webp', article = false } = Astro.props;
+const links = [['Home', '/'], ['Writing', '/writing/'], ['About & CV', '/cv/']];
+const path = Astro.url.pathname;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Pablo Máximo" />
+    <meta name="theme-color" content="#faf8f2" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    <meta property="og:image" content={Astro.site ? new URL(cover,Astro.site).href : cover} />
+    {Astro.site && <link rel="canonical" href={new URL(path, Astro.site)} />}
+    {Astro.site && <link rel="alternate" type="application/rss+xml" title="Pablo Máximo — Writing" href="/rss.xml" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body id="top">
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="container masthead">
+      <a class="signature" href="/" aria-label="Pablo Máximo, home"><Mark /></a>
+      <nav aria-label="Main">
+        {links.map(([label, href]) => (
+          <a href={href} aria-current={path === href ? 'page' : (href !== '/' && path.startsWith(href)) ? 'location' : undefined}>
+            {label}
+            <svg viewBox="0 0 65 9" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+              <path d="M0 6Q22 -1 64 3L65 5Q32 3 4 9L1 8Z M2 5Q27 0 55 3Q20 2 3 8Z"/>
+            </svg>
+          </a>
+        ))}
+        <a class="contact" href="#contact" data-contact>Get in touch <Arrow direction="diagonal" size={19}/></a>
+      </nav>
+    </header>
+    <main id="main" class="container">
+      <slot/>
+    </main>
+    <footer class="container" id="contact">
+      <div class="outro">
+        <div>
+          <h2>Get in <i>touch</i><Star/></h2>
+          <a class="under" href={`mailto:${email}`}>{email} <Arrow direction="diagonal"/></a>
+        </div>
+        <a class="under" href={github}>GitHub <Arrow direction="diagonal" size={18}/></a>
+      </div>
+      <div class="colophon">
+        <span>© {new Date().getFullYear()} Pablo Máximo</span>
+        {Astro.site && <a href="/rss.xml">RSS <Arrow direction="diagonal" size={16}/></a>}
+        <a href="#top">Back to top <Arrow direction="up" size={17}/></a>
+      </div>
+    </footer>
+    <dialog aria-labelledby="contact-heading">
+      <form method="dialog"><button type="submit" class="circle close" aria-label="Close contact dialog">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m2 2 14 14m0-14L2 16"/></svg>
+      </button></form>
+      <Star/>
+      <h2 id="contact-heading">Get in <i>touch</i></h2>
+      <p>Have a question about an essay, or an idea for working together? I’d love to hear from you.</p>
+      <div class="email">
+        <a class="under" href={`mailto:${email}`}>{email}<Arrow direction="diagonal"/></a>
+        <button type="button" class="copy" data-copy={email} aria-live="polite">Copy email</button>
+      </div>
+      <a class="under" href={github}>GitHub <Arrow direction="diagonal" size={18}/></a>
+    </dialog>
+    <script>
+      const dialog = document.querySelector('dialog')!;
+      document.querySelector('[data-contact]')?.addEventListener('click', (event) => {
+        event.preventDefault();
+        dialog.showModal();
+      });
+      dialog.addEventListener('click', (event) => {
+        const box = dialog.getBoundingClientRect();
+        if(event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)
+          dialog.close();
+      });
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach(button => {
+        const label = button.textContent;
+        let timer: number;
+        button.addEventListener('click', async () => {
+          const value = button.dataset.copy || window.location.href.split('#')[0];
+          try {
+            await navigator.clipboard.writeText(value);
+            button.textContent = 'Copied!';
+          } catch {
+            window.prompt('Copy this text', value);
+          }
+          clearTimeout(timer);
+          timer = window.setTimeout(() => button.textContent = label, 2100);
+        });
+      });
+    </script>
+  </body>
+</html>

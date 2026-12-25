@@ -1,0 +1,48 @@
+---
+import { formatDate, minutes, type Post } from '../posts';
+import Arrow from './Arrow.astro';
+import Topics from "./Topics.astro";
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+const thumbnails = new Set(["/art/monolith.webp", "/art/handoff.webp", "/art/review.webp"]);
+---
+{posts.length === 0 && <Topics/>}
+<div class="entries">
+  {posts.map(post => (
+    <a class="entry" href={`/writing/${post.id}/`} data-topic={post.data.topic}>
+      <div class="cover"><img loading="lazy" src={thumbnails.has(post.data.cover) ? post.data.cover.replace(".webp","-small.webp") : post.data.cover} width="1672" height="941" alt="" /></div>
+      <div class="info">
+        <div class="eyebrow">{post.data.draft && 'Draft · '}{post.data.topic}</div>
+        <h3>{post.data.title}<Arrow direction="diagonal" size={23}/></h3>
+        <p>{post.data.description}</p>
+        <span class="meta">{!post.data.draft && <><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> · </>}{minutes(post)} min read</span>
+      </div>
+    </a>
+  ))}
+</div>
+<style>
+
+  .entries { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:54px clamp(22px,2.4vw,36px); }
+  .entry { min-width:0; display:flex; flex-direction:column; }
+  .entry[hidden] { display:none; }
+  .info { display:flex; flex-direction:column; flex:1; }
+  .cover { overflow:hidden; background:#ede8da; }
+  img { object-fit:cover; width:100%; aspect-ratio:1.74; transition:transform .55s cubic-bezier(.22,.8,.35,1); }
+  a:hover img { transform:scale(1.045); }
+  .eyebrow { margin:23px 0 10px; color:var(--blue); }
+  h3 { font-size:clamp(28px,2.5vw,38px); letter-spacing:-.035em; position:relative; text-wrap:balance; padding-right:23px; line-height:1.09; }
+  h3 :global(svg) { position:absolute; top:1px; right:0; }
+  p { margin:12px 0 19px; color:var(--muted); font-size:17px; line-height:1.5; letter-spacing:-.01em; }
+  .meta { margin-top:auto; font:13px var(--mono); color:var(--muted); }
+  @media(max-width:900px) and (min-width:761px){
+    h3 { font-size:26px; padding-right:0; }
+    h3 :global(svg) { display:none; }
+    p { font-size:16px; }
+    .meta { font-size:11px; }
+  }
+  @media(max-width:760px){
+    .entries { grid-template-columns:1fr; gap:44px; }
+    h3 { font-size:clamp(31px,6.5vw,40px); }
+    .eyebrow { margin:19px 0 10px; }
+  }
+</style>

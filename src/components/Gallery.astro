@@ -1,0 +1,61 @@
+---
+import Arrow from './Arrow.astro';
+const items = [
+  ['ascent','The Ascent','A man climbs a staircase through clouds to an archway against a blue sun.'],
+  ['crossing','The Crossing','A lone walker crosses a suspended bridge between floating mountains.'],
+  ['perspective','Perspective','A telescope points skyward from the open head of a marble statue.']
+];
+---
+<figure aria-label="A series of three collages">
+  <div class="prints">
+    {items.map(([key,name,alt], i) => (
+      <img class:list={['print',{active:i===0}]} src={`/art/${key}.webp`} alt={alt} data-title={name}
+        aria-hidden={i !== 0} width="1362" height="1155" fetchpriority={i === 0 ? 'high' : 'low'}/>
+    ))}
+  </div>
+  <figcaption>
+    <span aria-live="polite" aria-atomic="true"><span class="number">Fig. 01</span><i>The Ascent</i></span>
+    <div class="controls">
+      <button class="circle" aria-label="Previous illustration"><Arrow direction="left" size={17}/></button>
+      <button class="circle" aria-label="Next illustration"><Arrow size={17}/></button>
+    </div>
+  </figcaption>
+</figure>
+<script>
+  const prints = document.querySelectorAll<HTMLImageElement>('.print');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.controls button');
+  let index = 0;
+  function move(delta: number) {
+    index = (index + delta + prints.length) % prints.length;
+    prints.forEach((print, i) => {
+      print.classList.toggle('active', i === index);
+      print.setAttribute('aria-hidden', String(i !== index));
+    });
+    document.querySelector('.number')!.textContent = 'Fig. 0' + (index + 1);
+    document.querySelector('figcaption i')!.textContent = prints[index].dataset.title!;
+  }
+  buttons[0].addEventListener('click', () => move(-1));
+  buttons[1].addEventListener('click', () => move(1));
+</script>
+<style>
+  figure { position:relative; width:100%; }
+  .prints { display:grid; pointer-events:none; mix-blend-mode:multiply; filter:brightness(1.065); }
+  .print { grid-area:1/1; opacity:0; transition:opacity .42s ease-in-out; width:100%; aspect-ratio:1362/1155; }
+  .print.active { opacity:1; }
+  figcaption,figcaption>span,.controls { display:flex; align-items:center; }
+  figcaption { margin:-15px 2.5% 0 0; gap:20px; justify-content:flex-end; }
+  figcaption>span { gap:11px; }
+  .number { font:12px var(--mono); letter-spacing:.04em; }
+  i { display:flex; gap:11px; align-items:center; font:italic 17px var(--serif); padding-top:3px; }
+  i::before { content:''; height:1px; width:25px; background:var(--ink); margin-top:-3px; }
+  .controls { gap:8px; }
+  .circle { width:33px; height:33px; }
+  @media(max-width:760px) {
+    figcaption { margin:10px 0 0; justify-content:center; white-space:nowrap; }
+  }
+  @media(max-width:365px) {
+    figcaption,figcaption>span,i { gap:7px; }
+    i::before { width:14px; }
+    i { font-size:16px; }
+  }
+</style>

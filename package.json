@@ -1,0 +1,24 @@
+{
+  "name": "pablo-maximo",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro preview --outDir docs --host 0.0.0.0 --port 3000",
+    "build": "astro build --outDir docs",
+    "build:drafts": "SHOW_DRAFTS=true astro build",
+    "check": "astro check",
+    "new": "node scripts/new-post.mjs"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@astrojs/rss": "^4.0.20",
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "astro": "^6.4.8",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3"
+  }
+}

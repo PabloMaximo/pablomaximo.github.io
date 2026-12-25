@@ -1,0 +1,54 @@
+---
+import Site from '../layouts/Site.astro';
+import Arrow from '../components/Arrow.astro';
+import Star from '../components/Star.astro';
+import Gallery from '../components/Gallery.astro';
+import Entries from '../components/Entries.astro';
+import { getPosts } from '../posts';
+const posts = await getPosts();
+---
+<Site title="Pablo Máximo — Software engineering & writing">
+  <section class="hero" aria-label="Introduction">
+    <div class="intro">
+      <h1>Pablo<Star/><br/>Máximo</h1>
+      <p>I’m a software engineer and engineering manager. I write about the systems we build and the people who build them.</p>
+      <div class="actions">
+        <a href="#writing" class="pill">{posts.length ? "Read my writing" : "Writing topics"} <Arrow direction="down" size={19}/></a>
+        <a class="under" href="/cv/">View CV <Arrow direction="diagonal"/></a>
+      </div>
+    </div>
+    <Gallery/>
+  </section>
+  <section id="writing">
+    <div class="section-head">
+      <h2><Star/>{posts.length ? "Latest writing" : "What I write about"}</h2>
+      {posts.length > 0 && <a href="/writing/" class="under">All writing <Arrow/></a>}
+    </div>
+    <Entries posts={posts.slice(0,3)} />
+  </section>
+</Site>
+<style>
+  .hero { display:grid; grid-template-columns:49% 51.5%; align-items:center; padding:clamp(32px,2.95vw,48px) 0 clamp(36px,2.8vw,50px); }
+  .intro { padding:12px 0 18px; }
+  h1 { font-size:clamp(84px,10vw,146px); font-weight:460; letter-spacing:-.032em; line-height:.9; margin-left:-.043em; }
+  h1 :global(.star) { display:inline-block; vertical-align:top; margin:-.045em 0 0 .24em; width:.49em; transform:rotate(7deg); }
+  p { font-size:clamp(19px,1.55vw,23px); line-height:1.47; letter-spacing:-.021em; max-width:20.5em; margin:9px 6% 31px 0; }
+  @media (min-width:761px) and (max-width:1050px) {
+    h1 { font-size:10.8vw; }
+    .hero { padding:44px 0; }
+    p { margin:17px 4% 24px 0; font-size:clamp(17px,2vw,19px); }
+    .intro { padding-bottom:12px; }
+  }
+  @media(max-width:760px){
+    .hero { display:block; padding:49px 0 37px; }
+    .intro { padding:0; }
+    h1 { font-size:clamp(78px,22.4vw,124px); }
+    p { max-width:26em; margin:18px 0 23px; }
+    .hero :global(figure) { width:min(95%,480px); margin:37px auto 0; }
+  }
+  @media(max-width:370px) {
+    .actions { gap:16px; }
+    .pill { padding:14px 15px; gap:7px; }
+    p { font-size:17px; }
+  }
+</style>

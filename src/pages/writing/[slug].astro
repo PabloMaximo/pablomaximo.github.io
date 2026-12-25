@@ -1,0 +1,77 @@
+---
+import { render } from 'astro:content';
+import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
+import { getPosts, formatDate, minutes } from '../../posts';
+import Site from '../../layouts/Site.astro';
+import Arrow from '../../components/Arrow.astro';
+import { email } from '../../profile';
+
+export const getStaticPaths = (async () => {
+  const posts = await getPosts();
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: { post, next: posts.length > 1 ? posts[(index+1) % posts.length] : null }
+  }));
+}) satisfies GetStaticPaths;
+
+type Props = InferGetStaticPropsType<typeof getStaticPaths>;
+const { post, next } = Astro.props;
+const { title, cover, description, topic, date } = post.data;
+const { Content } = await render(post);
+---
+<Site title={title + ' — Pablo Máximo'} {description} {cover} article>
+  <article>
+    <header>
+      <a href="/writing/" class="back"><Arrow direction="left" size={18}/> All writing</a>
+      <div class="eyebrow">{post.data.draft && 'Draft · '}{topic}</div>
+      <h1>{title}</h1>
+      <p class="page-lede">{description}</p>
+      <div class="byline">
+        <a href="/cv/">Pablo Máximo</a>
+        <span>{!post.data.draft && <><time datetime={date.toISOString()}>{formatDate(date)}</time> · </>}{minutes(post)} min read</span>
+      </div>
+    </header>
+    <img class="art" src={cover} alt="" width="1672" height="941" />
+    <div class="prose"><Content/></div>
+    <div class="article-tools">
+      <a class="under" href={`mailto:${email}?subject=${encodeURIComponent('Re: ' + title)}`}>Reply by email <Arrow direction="diagonal" size={18}/></a>
+      <button class="copy" data-copy aria-live="polite">Copy link</button>
+    </div>
+  </article>
+  {next && <a href={`/writing/${next.id}/`} class="next">
+    <span class="eyebrow">Read next <Arrow/></span>
+    <h2>{next.data.title}</h2>
+  </a>}
+</Site>
+<style>
+  article { max-width:980px; margin:0 auto; }
+  header { max-width:830px; margin:44px auto; text-align:center; }
+  .back,.byline,.next span,.article-tools { display:flex; align-items:center; gap:10px; }
+  .back { width:fit-content; margin:0 auto 59px; font-weight:520; }
+  .eyebrow { color:var(--blue); }
+  h1 { font-size:clamp(55px,6.65vw,94px); text-wrap:balance; line-height:1; margin:22px 0 14px; }
+  .page-lede { max-width:29em; text-wrap:pretty; margin:auto; }
+  .byline { justify-content:center; flex-wrap:wrap; gap:8px 17px; margin-top:26px; font-size:16px; font-weight:600; }
+  .byline span { font:13px var(--mono); color:var(--muted); }
+  .art { width:100%; }
+  .prose, .article-tools,.next { max-width:674px; margin:65px auto 0; }
+  .prose { font:400 clamp(21px,1.78vw,25px)/1.55 var(--serif); font-variation-settings:'opsz' 20; overflow-wrap:anywhere; }
+  .prose :global(p), .prose :global(ul), .prose :global(ol) { margin:1.1em 0; }
+  .prose :global(h2) { font-size:1.65em; margin:1.42em 0 .4em; line-height:1.14; }
+  .prose :global(h3) { font-size:1.25em; margin-top:2em; }
+  .prose :global(a) { color:var(--blue); text-decoration:underline; text-underline-offset:4px; }
+  .prose :global(blockquote) { border-left:3px solid var(--blue); margin:1.5em 0; padding-left:1.2em; font-style:italic; }
+  .prose :global(pre) { padding:20px; overflow-x:auto; }
+  .prose :global(code) { font: .74em/1.6 var(--mono); }
+  .article-tools { justify-content:space-between; margin-top:42px; }
+  .next { display:block; border-top:1px solid; padding-top:27px; }
+  .next span { margin-bottom:14px; }
+  @media(max-width:760px) {
+    header { margin:30px auto; }
+    h1 { font-size:clamp(43px,10.4vw,63px); }
+    .prose,.next,.back { margin-top:36px; }
+    .back { margin-bottom:42px; font-size:14px; }
+    .byline { font-size:15px; flex-direction:column; }
+    .byline span { font-size:12px; }
+  }
+</style>

@@ -1,0 +1,131 @@
+---
+import Site from '../layouts/Site.astro';
+import Arrow from '../components/Arrow.astro';
+import Star from '../components/Star.astro';
+import { github } from '../profile';
+
+const career = [
+  {
+    dates:'2025 – Present', company:'Correlation One', role:'Engineering Manager',
+    details:[
+      'I lead a cross-functional engineering team in education technology. I work with product and engineering leads to decide what to build, which risks to take, and where engineers have room to grow.',
+      'We’re bringing distributed services together in a shared Java and Spring codebase. I also work on how our systems recover from failed integrations, how engineers own changes through deployment, and how we respond to incidents.',
+      'I’m testing where AI agents can help engineers investigate incidents and find their way around unfamiliar code. I compare approaches by measuring how long they take and how many tokens they use.'
+    ]
+  },
+  {
+    dates:'Mar 2023 – 2025', company:'Correlation One', role:'Senior Software Engineer',
+    details:[
+      'I moved parts of a legacy platform into cloud services and built APIs and event-driven integrations to automate manual work. I also automated infrastructure provisioning, helped plan migrations, and mentored engineers.'
+    ]
+  },
+  {
+    dates:'Apr 2019 – Mar 2023', company:'ING', role:'Full-Stack Software Engineer',
+    details:[
+      'I built mortgage applications for customers and bank staff, from backend services to user interfaces. I worked on Kafka integrations and added automated security and quality checks to deployment pipelines.'
+    ]
+  },
+  {
+    dates:'Jul 2018 – Apr 2019', company:'Mendix', role:'Backend Software Engineer',
+    details:[
+      'I built a Kafka event bus to replace direct connections between applications on a low-code platform. I also prototyped a way for applications to receive events instead of repeatedly checking for changes.'
+    ]
+  },
+  {
+    dates:'Jan 2017 – Jul 2018', company:'Quantillion', role:'Software Engineer & Team Lead',
+    details:[
+      'I led the design and development of a platform for studying the Dutch labor market. We collected and processed job postings and turned the data into dashboards and reports.'
+    ]
+  },
+  {
+    dates:'Mar 2014 – Oct 2015', company:'Librerías Testimonio', role:'Junior Developer',
+    details:['I built an e-commerce website in PHP for a bookseller in Spain.']
+  }
+];
+const education = [
+  ['2010 – 2016', 'Universidad Politécnica de Madrid','Degree in Computer Engineering, specializing in Software Engineering'],
+  ['2008 – 2010', 'CE Santo Domingo Savio','Technical qualification in Application Development'],
+];
+const tools = [
+  ['Languages & frameworks','Java, Kotlin, Python, JavaScript, PHP, Spring Boot, FastAPI, Django, React, Angular'],
+  ['Architecture & integration','REST APIs, webhooks, Kafka, Google Cloud Pub/Sub, event-driven systems, microservices, monolith modernization, API contracts'],
+  ['Cloud & data','GCP, AWS, Terraform, Azure DevOps, Ansible, GitHub Actions, Docker, PostgreSQL, Redis, MongoDB, Oracle'],
+  ['Engineering practices','Continuous delivery, observability, incident response, feature flags, DORA metrics, technical discovery, AI-assisted development, LLM agents'],
+  ['Spoken languages','Spanish (native), English (C1), Dutch (A1)']
+];
+---
+<Site title="About & CV — Pablo Máximo">
+  <div class="bio">
+    <div>
+      <h1 class="page-title">Pablo Máximo</h1>
+      <p class="page-lede">I’m an engineering manager at Correlation One, based in Chile. I’ve spent over a decade building software for banks, education platforms, and data teams.</p>
+      <p>These days I split my time between architecture and helping engineers lead their own projects. I’m particularly interested in what happens when a decision that looks simple on a whiteboard changes how a whole team works.</p>
+      <div class="actions">
+        <a href="/Pablo-Maximo-CV.pdf" download class="pill">Download CV
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 2v14m-6-6 6 6 6-6M3 16v5h18v-5"/></svg>
+        </a>
+        <a href={github} class="under">GitHub <Arrow direction="diagonal"/></a>
+      </div>
+    </div>
+    <img src="/art/perspective.webp" alt="" width="1362" height="1155"/>
+  </div>
+  <section>
+    <div class="section-head"><h2><Star/>Experience</h2></div>
+    {career.map(({ dates, company, role, details }) => (
+      <div class="row">
+        <div class="eyebrow">{dates}</div>
+        <div><h3>{company}</h3><div class="role">{role}</div></div>
+        <div>{details.map(detail => <p>{detail}</p>)}</div>
+      </div>
+    ))}
+  </section>
+  <section>
+    <div class="section-head"><h2><Star/>Education</h2></div>
+    {education.map(([dates, institution, degree]) => (
+      <div class="row">
+        <div class="eyebrow">{dates}</div>
+        <h3>{institution}</h3>
+        <p>{degree}</p>
+      </div>
+    ))}
+  </section>
+  <section>
+    <div class="section-head"><h2><Star/>Skills & languages</h2></div>
+    {tools.map(([category, list]) => (
+      <div class="row skills">
+        <h3>{category}</h3>
+        <p>{list}</p>
+      </div>
+    ))}
+  </section>
+</Site>
+<style>
+  .bio { display:grid; grid-template-columns:53% 41%; align-items:center; gap:6%; padding:72px 0 86px; }
+  .page-title { font-size:clamp(62px,7.24vw,110px); }
+  .page-lede { margin:20px 0; }
+  img { mix-blend-mode:multiply; filter:brightness(1.065); }
+  .actions { margin-top:30px; }
+  section + section { margin-top:55px; }
+  .row { display:grid; grid-template-columns:18% 27% 49%; column-gap:3%; border-top:1px solid var(--faint); padding:32px 0; }
+  .row.skills { grid-template-columns:48% 49%; }
+  h3 { font-size:clamp(28px,2.3vw,38px); line-height:1.14; }
+  .skills h3 { font-size:clamp(24px,2vw,30px); }
+  .eyebrow { color:var(--muted); padding-top:4px; }
+  .role { margin-top:6px; color:var(--blue); font-weight:550; }
+  p:not(.page-lede) { font-size:clamp(17px,1.31vw,19px); line-height:1.6; color:#403f3b; letter-spacing:-.012em; }
+  .row p + p { margin-top:1em; }
+  @media(max-width:970px){
+    .row { grid-template-columns:35% 61%; gap:12px 4%; }
+    .eyebrow { grid-column:span 2; }
+  }
+  @media(max-width:760px){
+    .bio,.row,.row.skills { display:block; }
+    .bio { padding:52px 0 35px; }
+    .page-title { font-size:14.1vw; }
+    img { width:80%; max-width:360px; margin:42px auto 0; }
+    .eyebrow { margin-bottom:12px; }
+    .row p { margin-top:15px; }
+    .row { padding:25px 0; }
+    section + section { margin-top:32px; }
+  }
+</style>

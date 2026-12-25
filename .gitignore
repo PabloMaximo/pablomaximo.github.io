@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.astro/
+scratch/
+generated_images/
+library-files/
+shared/
+.env
+# New drafts stay on the author's computer until explicitly added for release.
+src/content/writing/*.draft.md

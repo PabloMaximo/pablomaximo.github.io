@@ -1,0 +1,51 @@
+---
+import Site from '../../layouts/Site.astro';
+import Entries from '../../components/Entries.astro';
+import Star from '../../components/Star.astro';
+import { getPosts } from '../../posts';
+const posts = await getPosts();
+const topics = [...new Set(posts.map(p => p.data.topic))];
+---
+<Site title="Writing — Pablo Máximo" description="Essays on the choices engineers make, how teams work together, and what it takes to change a software system.">
+  <header>
+    <h1 class="page-title">Writing<Star/></h1>
+    <p class="page-lede">{posts.length ? "Essays on software engineering, the way teams work, and what happens when the two collide." : "I’m working on my first essays. These are the questions I keep coming back to."}</p>
+  </header>
+  {topics.length > 0 && <div class="filters" aria-label="Filter articles by topic" role="group">
+    <button data-filter="" aria-pressed="true">All</button>
+    {topics.map(topic => <button data-filter={topic} aria-pressed="false">{topic}</button>)}
+  </div>}
+  <Entries posts={posts}/>
+</Site>
+<script>
+  const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLAnchorElement>('.entry');
+  function filterByTopic(topic: string) {
+    filters.forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.filter === topic)));
+    cards.forEach(card => card.hidden = !!topic && card.dataset.topic !== topic);
+  }
+  filters.forEach(button => button.addEventListener('click', () => {
+    const topic = button.dataset.filter!;
+    const url = new URL(window.location.href);
+    if(topic) url.searchParams.set('topic', topic);
+    else url.searchParams.delete('topic');
+    history.replaceState({}, '', url);
+    filterByTopic(topic);
+  }));
+  const topic = new URLSearchParams(location.search).get('topic');
+  if (topic && [...filters].some(btn => topic === btn.dataset.filter)) filterByTopic(topic);
+</script>
+<style>
+  header { display:flex; align-items:center; justify-content:space-between; padding:88px 0 63px; gap:8%; }
+  h1 :global(.star) { display:inline-block; width:.49em; vertical-align:top; margin-left:.2em; }
+  .page-lede { max-width:22em; }
+  .filters { border-top:1px solid var(--rule); display:flex; gap:14px 30px; margin-bottom:31px; padding:22px 0 0; flex-wrap:wrap; }
+  button { padding:7px 0; border-bottom:1px solid transparent; font-size:17px; font-weight:500; }
+  button[aria-pressed="true"] { color:var(--blue); border-color:currentColor; }
+  @media (max-width:760px){
+    header { display:block; padding:58px 0 36px; }
+    .page-lede { margin-top:18px; }
+    .filters { gap:6px 17px; padding-top:12px; margin-bottom:24px; }
+    button { font-size:14px; }
+  }
+</style>
