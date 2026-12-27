@@ -3,7 +3,7 @@ title: "The Fear of Freedom"
 description: "On software engineering, artificial intelligence, and the uncomfortable consequences of getting what we wanted."
 date: 2026-12-27
 topic: "Software Engineering"
-cover: "/art/the-opening.webp"
+cover: "/art/the-perch.webp"
 draft: false
 ---
 

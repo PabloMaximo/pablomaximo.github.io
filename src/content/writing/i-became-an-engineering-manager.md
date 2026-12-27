@@ -3,7 +3,7 @@ title: "I Became an Engineering Manager. Then My Job Changed Again."
 description: "I spent my first year in management learning to let go of the work I loved. I spent the next one discovering how much of it I could bring back."
 date: 2026-12-25
 topic: Leadership
-cover: /art/handoff.webp
+cover: /art/the-handoff.webp
 draft: false
 ---
 
