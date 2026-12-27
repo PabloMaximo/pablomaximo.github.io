@@ -15,7 +15,7 @@ We considered all of this progress.
 
 And yet, now that we can build software without having to write much of it ourselves, I find myself asking an uncomfortable question.
 
-What exactly are we supposed to do now?
+<p class="pull">What exactly are we supposed to do now?</p>
 
 We talk a lot about productivity, the future of employment and the deterioration of technical skills. All of those discussions are worth having. I do wonder, though, how much of our discomfort comes from the possibility that we might actually get what we’ve spent decades asking for.
 

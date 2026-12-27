@@ -41,7 +41,7 @@ We’d get to planning with projects we already knew were valuable waiting for s
 
 So I’d say something along the lines of “maybe next quarter.”
 
-The trouble with next quarter is that I’d show up with exactly as much evidence as I had three months earlier.
+<p class="pull">The trouble with next quarter is that I’d show up with exactly as much evidence as I had three months earlier.</p>
 
 That’s where AI changed my job again. With an agent helping me put together a rough prototype, I can take a question I’d have shelved and get far enough to test the assumption I’m least sure about. I can do that while the team stays focused on the work we’ve already committed to.
 

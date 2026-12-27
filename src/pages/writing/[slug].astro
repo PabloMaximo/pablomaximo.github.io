@@ -4,6 +4,7 @@ import type { GetStaticPaths, InferGetStaticPropsType } from 'astro';
 import { getPosts, formatDate, minutes } from '../../posts';
 import Site from '../../layouts/Site.astro';
 import Arrow from '../../components/Arrow.astro';
+import Star from '../../components/Star.astro';
 import { email } from '../../profile';
 
 export const getStaticPaths = (async () => {
@@ -22,17 +23,21 @@ const { Content } = await render(post);
 <Site title={title + ' — Pablo Máximo'} {description} {cover} article>
   <article>
     <header>
-      <a href="/writing/" class="back"><Arrow direction="left" size={18}/> All writing</a>
-      <div class="eyebrow">{post.data.draft && 'Draft · '}{topic}</div>
+      <div class="folio">
+        <a href="/writing/" class="back"><Arrow direction="left" size={18}/> All writing</a>
+        <div class="eyebrow">{post.data.draft && 'Draft · '}{topic}</div>
+        <span>{minutes(post)} min read</span>
+      </div>
       <h1>{title}</h1>
       <p class="page-lede">{description}</p>
       <div class="byline">
         <a href="/cv/">Pablo Máximo</a>
-        <span>{!post.data.draft && <><time datetime={date.toISOString()}>{formatDate(date)}</time> · </>}{minutes(post)} min read</span>
+        {!post.data.draft && <><Star/><time datetime={date.toISOString()}>{formatDate(date)}</time></>}
       </div>
     </header>
     <img class="art" src={cover} alt="" width="1672" height="941" />
     <div class="prose"><Content/></div>
+    <div class="endmark" aria-hidden="true"><Star/></div>
     <div class="article-tools">
       <a class="under" href={`mailto:${email}?subject=${encodeURIComponent('Re: ' + title)}`}>Reply by email <Arrow direction="diagonal" size={18}/></a>
       <button class="copy" data-copy aria-live="polite">Copy link</button>
@@ -45,17 +50,34 @@ const { Content } = await render(post);
 </Site>
 <style>
   article { max-width:980px; margin:0 auto; }
-  header { max-width:830px; margin:44px auto; text-align:center; }
+  header { margin:24px auto 42px; text-align:center; }
+  .folio { display:grid; align-items:center; grid-template-columns:1fr auto 1fr; margin-bottom:49px; }
+  .folio span { justify-self:end; color:var(--muted); font:13px var(--mono); }
   .back,.byline,.next span,.article-tools { display:flex; align-items:center; gap:10px; }
-  .back { width:fit-content; margin:0 auto 59px; font-weight:520; }
+  .back { width:fit-content; padding-block:8px; font-weight:520; }
   .eyebrow { color:var(--blue); }
-  h1 { font-size:clamp(55px,6.65vw,94px); text-wrap:balance; line-height:1; margin:22px 0 14px; }
+  h1 { font-size:clamp(55px,6.65vw,94px); max-width:18ch; text-wrap:balance; line-height:1; margin:0 auto 14px; }
   .page-lede { max-width:29em; text-wrap:pretty; margin:auto; }
   .byline { justify-content:center; flex-wrap:wrap; gap:8px 17px; margin-top:26px; font-size:16px; font-weight:600; }
-  .byline span { font:13px var(--mono); color:var(--muted); }
+  .byline :global(.star) { width:15px; }
+  .byline time { font:13px var(--mono); color:var(--muted); }
   .art { width:100%; }
   .prose, .article-tools,.next { max-width:674px; margin:65px auto 0; }
   .prose { font:400 clamp(21px,1.78vw,25px)/1.55 var(--serif); font-variation-settings:'opsz' 20; overflow-wrap:anywhere; }
+  .prose > :global(p:first-child)::first-letter {
+    float:left; font:500 4.12em/.87 var(--serif); margin:.035em .07em -.075em -.035em; color:var(--blue);
+  }
+  @supports (initial-letter:3) {
+    .prose > :global(p:first-child)::first-letter {
+      initial-letter:3; float:none; margin:0 .08em 0 -.025em;
+    }
+  }
+  .prose :global(p.pull) {
+    color:var(--blue); font-size:1.54em; letter-spacing:-.027em; font-style:italic; line-height:1.2;
+    text-align:center; margin:1.22em auto; max-width:27ch; text-wrap:balance;
+  }
+  .endmark { margin:50px auto; width:32px; }
+  .endmark :global(.star) { width:100%; }
   .prose :global(p), .prose :global(ul), .prose :global(ol) { margin:1.1em 0; }
   .prose :global(h2) { font-size:1.65em; margin:1.42em 0 .4em; line-height:1.14; }
   .prose :global(h3) { font-size:1.25em; margin-top:2em; }
@@ -67,11 +89,13 @@ const { Content } = await render(post);
   .next { display:block; border-top:1px solid; padding-top:27px; }
   .next span { margin-bottom:14px; }
   @media(max-width:760px) {
-    header { margin:30px auto; }
+    header { margin:16px auto 30px; }
+    .folio { grid-template-columns:1fr auto; margin-bottom:23px; gap:28px 0; }
+    .folio .eyebrow { grid-area:2/1/3/3; }
+    .back { font-size:14px; }
     h1 { font-size:clamp(43px,10.4vw,63px); }
-    .prose,.next,.back { margin-top:36px; }
-    .back { margin-bottom:42px; font-size:14px; }
-    .byline { font-size:15px; flex-direction:column; }
-    .byline span { font-size:12px; }
+    .prose,.next { margin-top:36px; }
+    .byline { font-size:15px; gap:12px; }
+    .byline time { font-size:12px; }
   }
 </style>

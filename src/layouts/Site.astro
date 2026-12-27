@@ -1,6 +1,7 @@
 ---
 import '../styles/site.css';
 import Arrow from '../components/Arrow.astro';
+import Thread from '../components/Thread.astro';
 import Mark from '../components/Mark.astro';
 import Star from '../components/Star.astro';
 import { email, github, description as defaultDescription } from '../profile';
@@ -18,7 +19,7 @@ const path = Astro.url.pathname;
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content="Pablo Máximo" />
-    <meta name="theme-color" content="#faf8f2" />
+    <meta name="theme-color" content="#f6efdf" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={article ? 'article' : 'website'} />
@@ -40,7 +41,7 @@ const path = Astro.url.pathname;
             </svg>
           </a>
         ))}
-        <a class="contact" href="#contact" data-contact>Get in touch <Arrow direction="diagonal" size={19}/></a>
+        <a class="contact" href="#contact" aria-haspopup="dialog" data-contact>Get in touch <Arrow direction="diagonal" size={19}/></a>
       </nav>
     </header>
     <main id="main" class="container">
@@ -49,9 +50,10 @@ const path = Astro.url.pathname;
     <footer class="container" id="contact">
       <div class="outro">
         <div>
-          <h2>Get in <i>touch</i><Star/></h2>
+          <h2>Get in <i>touch</i></h2>
           <a class="under" href={`mailto:${email}`}>{email} <Arrow direction="diagonal"/></a>
         </div>
+        <Thread/>
         <a class="under" href={github}>GitHub <Arrow direction="diagonal" size={18}/></a>
       </div>
       <div class="colophon">

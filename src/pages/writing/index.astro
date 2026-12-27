@@ -15,7 +15,7 @@ const topics = [...new Set(posts.map(p => p.data.topic))];
     <button data-filter="" aria-pressed="true">All</button>
     {topics.map(topic => <button data-filter={topic} aria-pressed="false">{topic}</button>)}
   </div>}
-  <Entries posts={posts}/>
+  <Entries posts={posts} heading="h2"/>
 </Site>
 <script>
   const filters = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
