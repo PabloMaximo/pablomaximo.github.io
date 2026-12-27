@@ -7,149 +7,85 @@ cover: "/art/the-perch.webp"
 draft: false
 ---
 
-There is something rather ironic about the current state of software engineering.
+We’ve spent a good part of our professional lives as software engineers trying to find ways to write less code. We created abstractions to avoid repeating ourselves. As programming languages became more sophisticated, we could distance ourselves from the underlying complexity of computers. We built frameworks to avoid solving the same problems over and over again.
 
-We have spent a considerable portion of our professional lives trying to find ways to write less code.
-
-We created abstractions to avoid repeating ourselves. We developed increasingly sophisticated programming languages to distance ourselves from the underlying complexity of computers. We built frameworks to avoid solving the same problems over and over again. We invested enormous amounts of engineering effort into making other engineering efforts unnecessary.
-
-We considered all of these things progress.
-
-And yet, as we find ourselves capable of building software without having to personally write much of it, a rather uncomfortable question has emerged.
+We invested enormous amounts of engineering effort in making other engineering efforts unnecessary. We considered all of this progress. And yet, now that we can build software without having to write much of it ourselves, I find myself asking an uncomfortable question.
 
 What exactly are we supposed to do now?
 
-There are plenty of discussions about productivity, the future of employment and the deterioration of technical skills. All of them are worth having.
-
-I do wonder, however, to what extent some of the discomfort we are experiencing comes from the possibility that we might actually get what we have spent decades asking for.
+We talk a lot about productivity, the future of employment and the deterioration of technical skills. All of those discussions are worth having. I do wonder, though, how much of our discomfort comes from the possibility that we might actually get what we’ve spent decades asking for.
 
 ## The inconvenience of freedom
 
-In 1941, Erich Fromm published *Escape from Freedom*, a book in which he explored what appears to be a contradictory aspect of human nature. Despite our historical struggle to emancipate ourselves from external authorities, under certain circumstances, we seem remarkably willing to surrender our individual freedom.
+In 1941, Erich Fromm published *Escape from Freedom*. One of the questions he explored was why, under certain circumstances, we seem so willing to surrender the very freedom we’ve spent much of our history struggling to win.
 
-Fromm distinguished between two dimensions of freedom. The freedom from external constraints and the freedom to actively determine our own lives.
+Fromm distinguished between freedom *from* external constraints and the freedom *to* determine the course of our own lives. Gaining the first doesn’t guarantee the second. The structures that constrain us also give us certainty, and losing them leaves us responsible for things that used to be decided for us.
 
-The distinction is important because achieving the former does not necessarily result in the latter.
+Limitations can be convenient. They reduce the number of possibilities we have to consider and, occasionally, offer perfectly reasonable explanations for why we’ve failed to achieve something. I think anyone who’s worked in software engineering for a while will recognize some variation of the following arguments.
 
-The structures that constrain us also give us certainty, and losing them leaves us responsible for things that used to be decided for us.
+*We don’t have enough engineering capacity.*\
+*The implementation would be prohibitively expensive.*\
+*We simply don’t have time to explore alternative solutions.*
 
-There is a certain convenience in having limitations. They reduce the number of possibilities we have to consider and, occasionally, offer perfectly reasonable explanations for why we have failed to achieve something.
+I’ve made all three arguments myself, often with very good reason. But suppose, for a moment, that it used to take several weeks of engineering work to validate an idea and we can now do it in an afternoon.
 
-I think anyone who has worked in software engineering for a reasonable amount of time will recognize some variation of the following statements.
-
-We don't have enough engineering capacity.
-
-The implementation would be prohibitively expensive.
-
-We simply don't have time to explore alternative solutions.
-
-I have made all of these arguments myself, often with very good reasons.
-
-But suppose, for a moment, that an idea that would have required several weeks of engineering effort can be sufficiently validated in an afternoon.
-
-What happens when we have the resources to pursue an opportunity and still fail to recognize it?
-
-There is a psychological cost to having fewer excuses.
+What happens when we have the resources to pursue an opportunity and still fail to recognize it? Having fewer excuses comes at a psychological cost.
 
 ## A profession built around complexity
 
 I enjoy writing software.
 
-I enjoy spending an unreasonable amount of time understanding how something works. I enjoy the process of gradually developing a mental model of a complex system and eventually arriving at a solution that, in retrospect, seems almost embarrassingly obvious.
+I enjoy spending an unreasonable amount of time understanding how something works. I enjoy the process of gradually developing a mental model of a complex system and eventually arriving at a solution that, in retrospect, seems almost embarrassingly obvious. I suspect the intellectual satisfaction of doing that is what drew many of us to this profession in the first place.
 
-There is an intellectual satisfaction in that process that I suspect is responsible for many of us choosing this profession in the first place.
+I’ve built much of my professional identity around my ability to understand and navigate complexity. I imagine I’m hardly alone in this.
 
-A significant portion of my professional identity has been constructed around my ability to understand and navigate complexity.
+We’ve built entire career ladders around the increasing complexity of the problems an engineer is capable of solving. We’ve designed elaborate interviews to assess that ability, and we’ve tied compensation to it.
 
-I imagine I am hardly alone in this.
+If those skills become widely accessible, people have good reason to worry about their livelihoods. They have families to support and careers they’ve spent years building.
 
-We have built entire career ladders around the increasing complexity of the problems an engineer is capable of solving. We have developed elaborate interview processes to evaluate those capabilities and established compensation structures around them.
+But suppose we could somehow guarantee that every software engineer would keep their job, with their compensation and working conditions intact. I suspect a good deal of the discomfort would remain.
 
-There is an obvious economic dimension to the possibility of those capabilities becoming widely accessible. People have families to support and careers into which they have invested years of their lives.
+It’s unsettling to watch a machine do in seconds something that took you years to learn. Particularly when you enjoyed being someone who knew how to do it.
 
-But even if we could somehow guarantee that every software engineer would remain employed, with their compensation and working conditions intact, I suspect a significant amount of discomfort would remain.
-
-There is something deeply unsettling about watching a machine accomplish in a matter of seconds something that took you years to learn how to do.
-
-Particularly when you enjoyed being someone who knew how to do it.
-
-One of the difficulties Fromm identified in the emancipation of the individual was that the structures that restricted what a person could do also provided them with an understanding of who they were.
-
-I occasionally wonder how much of my own professional identity I expected to preserve while actively working towards eliminating the conditions under which I acquired it.
+One of the difficulties Fromm identified was that the structures that restricted what a person could do also gave them a sense of who they were. I occasionally wonder how much of my own professional identity I expected to preserve while actively working to eliminate the conditions under which I acquired it.
 
 ## The comfort of being told what to do
 
-Throughout my career, both as an individual contributor and as an engineering manager, I have advocated for greater engineering autonomy.
+Throughout my career, both as an individual contributor and as an engineering manager, I’ve advocated for greater engineering autonomy. I want engineers to participate earlier in product discovery, understand the business problems they’re solving and have greater ownership over the outcomes of their work.
 
-I want engineers to participate earlier in product discovery, understand the business problems they are solving and have greater ownership over the outcomes of their work.
+I’ve also come to appreciate how convenient it was to open a ticket and find out what we were supposed to do now. Someone had already decided that the problem was worth solving. In many cases, someone had even decided what the solution should look like.
 
-I have also come to appreciate how convenient it was to open a ticket and find out what we were supposed to do now.
+If, six months later, we discovered that very few people used the feature, we could quite reasonably argue that we’d implemented exactly what we’d been asked to implement. I find myself thinking about how often we invoke our professional identities to draw a line around what we’re responsible for.
 
-Someone had already determined that the problem deserved to be solved. In many cases, someone had even determined what the solution should look like.
+*I’m an engineer. That’s a product decision.*
 
-If, six months later, we discovered that very few people used the feature, we could quite reasonably argue that we implemented exactly what we were asked to implement.
-
-I find myself thinking about how frequently we invoke our professional identities to establish the limits of our responsibility.
-
-*I'm an engineer. That's a product decision.*
-
-There are, of course, very good organizational reasons for distributing responsibilities among individuals with different areas of expertise.
-
-But there is a meaningful difference between recognizing the limits of our authority and using those limits to absolve ourselves from exercising judgment.
+We have good reasons for dividing responsibilities among people with different areas of expertise. But even when a decision isn’t mine to make, I’m still responsible for exercising my own judgment.
 
 If I could have spent an afternoon investigating the assumption on which the entire feature depended, how comfortable would I be making that same argument six months later?
 
 ## Escaping freedom, again
 
-There is a particularly interesting contradiction in the way we are beginning to incorporate artificial intelligence into software development.
+I’m struck by how easily we can use artificial intelligence to surrender the very independence it gives us as software engineers.
 
-The same technology that expands our capacity to act independently provides us with an extraordinarily convenient mechanism for surrendering that independence.
-
-Consider a relatively ordinary engineering problem.
-
-You ask an AI agent to implement a feature. It examines the existing codebase and proposes an implementation strategy. By the time you sit down to review the changes, it has also produced a comprehensive set of tests.
-
-You request some modifications and eventually approve the implementation.
+Say you ask an AI agent to implement a feature. It examines the existing codebase and proposes an implementation strategy. By the time you sit down to review the changes, it’s also produced a comprehensive set of tests. You ask for a few changes and eventually approve the implementation.
 
 At what point in that process did you develop your own understanding of the problem?
 
-Perhaps you had already done so before opening the conversation. Perhaps the interaction with the agent helped you develop a better understanding than you would have arrived at independently.
+You may have understood it perfectly well before you started the conversation. Perhaps working through it with the agent helped you understand it better than you would have on your own. Or maybe the agent’s interpretation of the problem made enough sense to you that you adopted it without ever seriously considering whether it was correct.
 
-Both are entirely plausible.
+That last possibility worries me more than the agent occasionally getting the implementation wrong. If we’re wrong about the problem, we can carry that mistake into both the implementation and the criteria we use to evaluate it. Everything can be internally consistent. We can do a thorough job of validating the wrong thing.
 
-There is, however, a third possibility.
+The agent can also explain its decisions. So we can find ourselves in the peculiar position of being able to justify, quite convincingly, a decision we never really made.
 
-The agent provided you with a sufficiently coherent interpretation of the problem that you adopted it without ever seriously considering whether the interpretation itself was correct.
-
-I find this possibility considerably more concerning than the occasional incorrect implementation.
-
-A mistake in the conceptual framework through which we understand a problem can influence both the implementation and the criteria we subsequently use to evaluate the result.
-
-Everything can be internally consistent.
-
-We can be remarkably thorough in validating the wrong thing.
-
-And because these systems are also quite capable of explaining their decisions, we can find ourselves in the peculiar position of being able to articulate a convincing justification for a decision we never meaningfully made.
-
-Fromm described a mechanism he called *automaton conformity*, through which individuals gradually adopt the patterns of thought and behavior expected of them, often while retaining the conviction that those thoughts are entirely their own.
-
-I wonder what he would have made of an authority that is available twenty-four hours a day and can produce a remarkably articulate argument in favor of almost anything.
-
-Including our own misconceptions.
+Fromm described a mechanism he called *automaton conformity*. We gradually adopt the patterns of thought and behavior expected of us, often while remaining convinced that those thoughts are our own. I wonder what he would have made of an authority that’s available twenty-four hours a day and can make an articulate case for almost anything, including our own misconceptions.
 
 ## Who gets to be free?
 
-There is, of course, no guarantee that increasing our productive capabilities will result in greater individual freedom.
+Being able to get more done doesn’t guarantee us any more freedom. If an engineer can accomplish in a day what previously required a week, who owns the remaining four days?
 
-If an engineer can accomplish in a day what previously required a week, who owns the remaining four days?
+We’ve spent years trying to quantify engineering productivity, with varying degrees of success. I’d be genuinely surprised if artificial intelligence didn’t give us a whole new collection of things to measure. And since I’m occasionally the person deciding what to measure, I find it difficult to think about this exclusively from the perspective of the person being measured.
 
-We have spent years attempting to quantify engineering productivity, with varying degrees of success.
-
-I would be genuinely surprised if artificial intelligence didn't introduce an entirely new collection of measurements into that conversation.
-
-And as someone who is occasionally responsible for establishing some of those measurements, I find it difficult to discuss this exclusively from the perspective of the person being measured.
-
-## The fear of other people's freedom
+## The fear of other people’s freedom
 
 I spend a good deal of time thinking about how to build more autonomous engineering teams. I want engineers to develop their own judgment and take responsibility for the consequences of their decisions.
 
@@ -157,58 +93,34 @@ I would also very much like them to make good decisions.
 
 Preferably the ones I would have made myself.
 
-I was working on a feature led by one of our engineers. I had explicitly told them I was there to help and support them.
+I was working on a feature led by one of our engineers. I’d explicitly told them I was there to help and support them.
 
 I disagreed with how they’d divided up the work. I kept most of those opinions to myself. I had, after all, just told them they were leading the initiative.
 
 We went through user acceptance testing with zero reported bugs.
 
-I find it somewhat amusing that, in telling this story, I felt compelled to include that last detail.
+I find it amusing that, in telling this story, I felt compelled to include that last detail. Had we encountered several bugs during user acceptance testing, I would still have considered the experience successful.
 
-Had we encountered several bugs during user acceptance testing, I would still have considered the experience successful.
+What if those bugs had been a direct consequence of the very decisions I’d disagreed with?
 
-There is, however, a slightly more uncomfortable question.
+Something about Fromm’s account of authoritarianism feels familiar here. He regarded both the desire to submit to an external authority and the desire to dominate another individual as expressions of the same need to escape freedom. The person exercising control can become dependent on having someone to control.
 
-What if those bugs had been a direct consequence of the very decisions I had disagreed with?
+I don’t have much trouble advocating for autonomy when the people exercising it keep arriving at conclusions I agree with. How many times can you intervene before the organization learns that autonomy consists of correctly anticipating what you would have wanted them to do?
 
-There is an aspect of Fromm's account of authoritarianism that I recognize here. He regarded both the desire to submit to an external authority and the desire to dominate another individual as manifestations of the same mechanism of escape from freedom. The individual exercising control can become remarkably dependent on having someone to control.
-
-It is relatively easy to advocate for autonomy when the people exercising it consistently arrive at conclusions you agree with.
-
-How many times can you intervene before the organization learns that autonomy consists of correctly anticipating what you would have wanted them to do?
-
-As individual engineers acquire the ability to initiate and execute larger bodies of work independently, the potential consequences of their decisions grow alongside their capabilities.
-
-And so does the temptation to introduce additional controls.
+As engineers become capable of taking on larger projects independently, more can ride on any one person’s judgment. I can see how tempting it would be to introduce additional controls.
 
 ## What do we want to be free for?
 
-I don't know what software engineering will look like ten years from now.
+I don’t know what software engineering will look like ten years from now. I do know that I still enjoy writing code. I’d be lying if I said it didn’t bother me to think I might spend less time doing something I’ve enjoyed for most of my professional life.
 
-I do know that I still enjoy writing code.
+Fromm did have an answer to the question of what we might want to be free for. He associated positive freedom with what he called *spontaneous activity*, the expression of an individual’s personality in its entirety. He devoted particular attention to love and to work, understood in its creative capacity, as ways of connecting with the world while preserving our individuality.
 
-I would be lying if I said that the possibility of a future in which I spend less time doing something I have enjoyed for most of my professional life doesn't bother me.
+I’m still unsure how far I’d take that argument. I do find myself getting excited about exploring ideas I’d previously dismissed because of the time or engineering capacity they would have required.
 
-Fromm did have an answer to the question of what we might want to be free for.
-
-He associated positive freedom with what he called *spontaneous activity*, the expression of an individual's personality in its entirety. He devoted particular attention to love and to work, understood in its creative capacity, as ways in which individuals could establish a connection with the world while preserving their individuality.
-
-I am still unsure how far I would take that argument.
-
-I do find myself drawn to the possibility of exploring ideas that I would have previously dismissed because of the amount of time or engineering capacity required to pursue them.
-
-There is something genuinely exciting about that.
-
-There is also something slightly terrifying about realizing how many of the things I have wanted to do might soon depend considerably more on my willingness to pursue them than on my ability to execute them.
-
-It is relatively easy to imagine what we would do if only we had the opportunity.
-
-It is considerably harder to discover what we actually do once we have it.
+It’s also a little terrifying to realize how many of the things I’ve wanted to do might soon depend more on my willingness to pursue them than on my ability to pull them off. I’ve had plenty of time to imagine what I’d do if only I had the opportunity. I’m not sure how comfortable I’ll be finding out what I actually do once I have it.
 
 What exactly are we supposed to do now?
 
-It took me a while to notice the *supposed to*.
+It took me a while to notice the *supposed to*. Somewhere in that question is the assumption that someone else is going to tell me.
 
-Somewhere in that question is the assumption that someone else is going to tell me.
-
-Perhaps we have spent so much time thinking about everything we wanted to be free from that we have given remarkably little thought to what we wanted to be free for.
+Perhaps we’ve spent so much time thinking about everything we wanted to be free from that we’ve given very little thought to what we wanted to be free for.
