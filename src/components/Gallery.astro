@@ -1,15 +1,15 @@
 ---
 import Arrow from './Arrow.astro';
 const items = [
-  ['ascent','The Ascent','A man climbs a staircase through clouds to an archway against a blue sun.'],
-  ['crossing','The Crossing','A lone walker crosses a suspended bridge between floating mountains.'],
-  ['perspective','Perspective','A telescope points skyward from the open head of a marble statue.']
+  ['ascent','The Ascent','A man follows a blue thread up a staircase through the clouds toward an arch silhouetted against an orange sun.'],
+  ['crossing','The Crossing','A walker crosses a bridge between mountain peaks. A blue thread traces the suspension cable.'],
+  ['perspective','Perspective','A blue thread winds around a telescope rising from the open head of a marble statue.']
 ];
 ---
 <figure aria-label="A series of three collages">
   <div class="prints">
     {items.map(([key,name,alt], i) => (
-      <img class:list={['print',{active:i===0}]} src={`/art/${key}.webp`} alt={alt} data-title={name}
+      <img class:list={['print',{active:i===0}]} src={`/art/thread/${key}.webp`} alt={alt} data-title={name}
         aria-hidden={i !== 0} width="1362" height="1155" fetchpriority={i === 0 ? 'high' : 'low'}/>
     ))}
   </div>
@@ -39,11 +39,11 @@ const items = [
 </script>
 <style>
   figure { position:relative; width:100%; }
-  .prints { display:grid; pointer-events:none; mix-blend-mode:multiply; filter:brightness(1.065); }
+  .prints { display:grid; pointer-events:none; mix-blend-mode:multiply; filter:brightness(1.02); }
   .print { grid-area:1/1; opacity:0; transition:opacity .42s ease-in-out; width:100%; aspect-ratio:1362/1155; }
   .print.active { opacity:1; }
   figcaption,figcaption>span,.controls { display:flex; align-items:center; }
-  figcaption { margin:-15px 2.5% 0 0; gap:20px; justify-content:flex-end; }
+  figcaption { margin:0 2.5% 0 0; gap:20px; justify-content:flex-end; }
   figcaption>span { gap:11px; }
   .number { font:12px var(--mono); letter-spacing:.04em; }
   i { display:flex; gap:11px; align-items:center; font:italic 17px var(--serif); padding-top:3px; }

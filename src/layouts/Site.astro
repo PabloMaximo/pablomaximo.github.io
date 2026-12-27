@@ -6,7 +6,7 @@ import Star from '../components/Star.astro';
 import { email, github, description as defaultDescription } from '../profile';
 
 interface Props { title: string; description?: string; cover?: string; article?: boolean }
-const { title, description = defaultDescription, cover = '/art/ascent.webp', article = false } = Astro.props;
+const { title, description = defaultDescription, cover = '/art/thread/ascent.webp', article = false } = Astro.props;
 const links = [['Home', '/'], ['Writing', '/writing/'], ['About & CV', '/cv/']];
 const path = Astro.url.pathname;
 ---
