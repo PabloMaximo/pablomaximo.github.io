@@ -4,7 +4,7 @@ import Arrow from './Arrow.astro';
 import Topics from "./Topics.astro";
 interface Props { posts: Post[]; heading?: "h2" | "h3" }
 const { posts, heading: Heading = "h3" } = Astro.props;
-const thumbnails = new Set(["/art/monolith.webp", "/art/handoff.webp", "/art/review.webp", "/art/the-perch.webp", "/art/the-handoff.webp"]);
+const thumbnails = new Set(["/art/the-unfinished-afternoon.webp", "/art/monolith.webp", "/art/handoff.webp", "/art/review.webp", "/art/the-perch.webp", "/art/the-handoff.webp"]);
 ---
 {posts.length === 0 && <Topics/>}
 <div class="entries">
