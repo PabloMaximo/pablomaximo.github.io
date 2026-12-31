@@ -2,6 +2,7 @@
 title: "I Became an Engineering Manager. Then My Job Changed Again."
 description: "I spent my first year in management learning to let go of the work I loved. I spent the next one discovering how much of it I could bring back."
 date: 2026-12-25
+revised: 2026-12-31
 topic: Leadership
 cover: /art/the-handoff.webp
 draft: false
@@ -43,18 +44,44 @@ So I’d say something along the lines of “maybe next quarter.”
 
 <p class="pull">The trouble with next quarter is that I’d show up with exactly as much evidence as I had three months earlier.</p>
 
-That’s where AI changed my job again. With an agent helping me put together a rough prototype, I can take a question I’d have shelved and get far enough to test the assumption I’m least sure about. I can do that while the team stays focused on the work we’ve already committed to.
+That’s where AI changed my job again.
 
-The part I enjoy most usually comes after I have something working. I get to ask myself what would have to be true for anyone to care. Would this actually save someone time? How often do they even run into the problem? Sometimes it takes an embarrassingly short conversation with the person who’d use it to realize I should’ve asked that second question first.
+With a coding agent, I can now take some of those ideas much further in an afternoon than I could have reasonably expected to get between my other responsibilities.
 
-If the idea holds up, I can go into planning with a better sense of who it would help and what we still need to figure out. If it falls apart, I can finally take it off my list.
+I can occasionally skip the conversation about whether something is worth exploring and come back with something we can disagree about in considerably more detail.
+
+I once put together three interconnected databases in Notion to help us understand how the software we’d built supported the work we did as an organisation.
+
+When I showed them to people, they seemed genuinely fond of the idea. In retrospect, I suspect I’d elicited much the same enthusiasm as a baking soda volcano at a school science fair.
+
+I’d mistaken an interest in watching the demonstration for an interest in owning a volcano.
+
+I could explain how the three databases fit together. I had a much harder time explaining when anyone would open them.
+
+I’d been thinking about the afternoon someone might save by having all that information readily available. Other people were more interested in the number of afternoons we’d spend keeping yet another system up to date.
+
+We never adopted them.
+
+I’d quite like to be able to tell you that I conducted an experiment, discovered I was wrong and moved on, a wiser and marginally more humble engineering manager.
+
+I’m still thinking about the databases.
 
 ## What did I actually do today?
 
-Early on, I’d have had a hard time calling it a productive afternoon if I’d spent it building something I was about to throw away. Now I think about how many people I might otherwise have asked to spend the next few weeks building it with me.
+One of the things I’d underestimated about management was how often several people could understand each other perfectly well, examine much the same information and continue to disagree.
+
+Occasionally I’m one of those people. Occasionally I’m also the person who has to make the decision.
+
+I find those decisions a lot easier to make when at least some of the things we’re disagreeing about have ceased to be hypothetical.
 
 For a while I assumed that getting better at management meant I’d eventually stop missing that time at my desk. I still miss it. What surprised me was finding a way to use it to make a decision I’m responsible for as a manager.
 
-When I first became a manager, I’d look for a problem small enough to finish in the time I had. These days I’m getting better at finding a small experiment that tells me something useful about a much bigger problem.
+Even on a bad day, I can usually tell you what I’ve ruled out.
 
 I still like finishing things. I’m just a lot happier spending an afternoon finding out whether something is worth starting.
+
+> **A small note on this revision**
+>
+> In an earlier version of this essay, I managed to explain the importance of testing an idea without providing a single example of having done so.
+>
+> I’m pleased to report that the essay has since undergone some testing of its own.

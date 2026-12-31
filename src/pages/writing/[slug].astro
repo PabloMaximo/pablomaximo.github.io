@@ -17,7 +17,7 @@ export const getStaticPaths = (async () => {
 
 type Props = InferGetStaticPropsType<typeof getStaticPaths>;
 const { post, next } = Astro.props;
-const { title, cover, description, topic, date } = post.data;
+const { title, cover, description, topic, date, revised } = post.data;
 const { Content } = await render(post);
 ---
 <Site title={title + ' — Pablo Máximo'} {description} {cover} article>
@@ -32,7 +32,9 @@ const { Content } = await render(post);
       <p class="page-lede">{description}</p>
       <div class="byline">
         <a href="/cv/">Pablo Máximo</a>
-        {!post.data.draft && <><Star/><time datetime={date.toISOString()}>{formatDate(date)}</time></>}
+        {!post.data.draft && <><Star/><time datetime={date.toISOString()}>{formatDate(date)}</time>{revised && (
+          <time datetime={revised.toISOString()} style="color:var(--blue)">Revised {formatDate(revised)}</time>
+        )}</>}
       </div>
     </header>
     <img class="art" src={cover} alt="" width="1672" height="941" />

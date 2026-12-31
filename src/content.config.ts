@@ -8,6 +8,7 @@ const writing = defineCollection({
     title: z.string().min(1),
     description: z.string().min(1),
     date: z.coerce.date(),
+    revised: z.coerce.date().optional(),
     topic: z.string().min(1),
     cover: z.string().startsWith('/art/').default('/art/monolith.webp'),
     draft: z.boolean().default(false),

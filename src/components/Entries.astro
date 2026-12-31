@@ -21,7 +21,7 @@ const thumbnails = new Set(["/art/the-unfinished-afternoon.webp", "/art/monolith
       <div class="info">
         <div class="details">
           <div class="eyebrow">{post.data.draft && 'Draft · '}{post.data.topic}</div>
-          <span class="meta">{!post.data.draft && <><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time> · </>}{minutes(post)} min read</span>
+          <span class="meta">{!post.data.draft && <><time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>{post.data.revised && <span style="color:var(--blue)"> · Revised</span>} · </>}{minutes(post)} min read</span>
         </div>
         <Heading>{post.data.title}<Arrow direction="diagonal" size={26}/></Heading>
         <p>{post.data.description}</p>
